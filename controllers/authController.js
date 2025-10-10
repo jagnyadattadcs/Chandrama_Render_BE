@@ -99,38 +99,6 @@ exports.registerAdmin = async (req, res) => {
   }
 };
 
-// exports.loginAdmin = async (req, res) => {
-//   try {
-//     const { email, password } = req.body;
-//     if (!email || !password)
-//       return res.status(400).json({ message: "Missing fields" });
-
-//     const user = await User.findOne({ email });
-//     if (!user) return res.status(400).json({ message: "Invalid credentials" });
-//     if (user.role !== "admin")
-//       return res.status(403).json({ message: "Not an admin account" });
-
-//     const match = await user.comparePassword(password);
-//     if (!match) return res.status(400).json({ message: "Invalid credentials" });
-
-//   const jwt = require("jsonwebtoken");
-
-//   const generateToken = (user) => {
-//     return jwt.sign(
-//       { id: user._id, email: user.email, role: user.role },
-//       process.env.JWT_SECRET, // make sure this exists in your .env
-//       { expiresIn: "1h" }
-//     );
-//   };
-
- 
-
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Server error" });
-//   }
-// };
-
 exports.loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -150,25 +118,27 @@ exports.loginAdmin = async (req, res) => {
     const generateToken = (user) => {
       return jwt.sign(
         { id: user._id, email: user.email, role: user.role },
-        process.env.JWT_SECRET, // make sure this exists in your .env
+        process.env.JWT_SECRET,
         { expiresIn: "1h" }
       );
     };
 
-    // ✅ Success response
+    // Generate token
     const token = generateToken(user);
+
+    // Return token and user info
     return res.status(200).json({
       message: "Login successful",
       token,
       user: {
         id: user._id,
         email: user.email,
-        role: user.role
-      }
+        role: user.role,
+      },
     });
-
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Server error" });
   }
 };
+
