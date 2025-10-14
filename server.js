@@ -1,7 +1,8 @@
 require("dotenv").config();
-const fetch = require('node-fetch'); // ✅ For node-fetch v2
 const app = require("./app");
+const fetch = require('node-fetch');
 const connectDB = require("./config/db");
+
 const SELF_URL = "https://chandramarealconbackend-wsct.onrender.com";
 
 const PORT = process.env.PORT || 5000;

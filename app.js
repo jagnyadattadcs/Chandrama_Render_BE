@@ -8,14 +8,13 @@ const plotRoutes = require("./routes/plotRoutes");
 const adminPlotRoutes = require("./routes/adminPlotRoutes");
 const emailConfig = require("./controllers/emailconfig");
 const contactformRoutes = require("./routes/contactformroute");
-
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
 // serve uploads
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // API routes
 app.use("/api/auth", authRoutes);
